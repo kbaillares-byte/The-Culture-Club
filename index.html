@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Culture Club | Revista digital cultural</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f2;--ink:#17141a;--bord:#7a1f3d;--gold:#c8a45e;--blush:#f3e4e1;--mut:#645d6a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.65 Jost,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,.logo,.fact p,.deck{font-family:'Bodoni Moda',serif;line-height:1.12}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--bord);z-index:50;width:0}
+.top{max-width:1240px;margin:auto;padding:10px 24px;display:flex;justify-content:space-between;font-size:.9rem;color:var(--mut)}
+.top button,.top a{background:none;border:0;color:var(--ink);font-weight:500;margin-left:20px}
+#date{display:inline-block}#date::first-letter{text-transform:uppercase}
+.mast{text-align:center;padding:12px 24px 22px}
+.logo{display:block;font-size:clamp(2.4rem,7vw,5.2rem);font-weight:700}
+.logo i{font-style:normal;color:var(--gold);font-size:.4em;vertical-align:middle;margin:0 .6em}
+.mast p{font-family:'Bodoni Moda',serif;font-style:italic;color:var(--bord);font-size:1.1rem}
+nav{position:sticky;top:0;z-index:40;background:var(--bg);border-top:3px double var(--gold);border-bottom:1px solid var(--gold);display:flex;justify-content:safe center;gap:6px 30px;overflow-x:auto;white-space:nowrap;padding:0 16px}
+nav a{padding:13px 0;font-weight:500;border-bottom:3px solid transparent}
+nav a:hover,nav a.on{color:var(--bord);border-color:var(--bord)}
+.im{background:linear-gradient(135deg,#7a1f3d,#24112e) center/cover no-repeat}
+.kick{font-weight:600;font-size:.85rem;color:var(--bord);letter-spacing:.03em}
+.hero{max-width:1240px;margin:34px auto;padding:0 24px;display:grid;grid-template-columns:2fr 1fr;gap:28px}
+.feat{position:relative;display:block;min-height:clamp(380px,50vw,580px);border-radius:4px;overflow:hidden;color:#fff}
+.feat .im{position:absolute;inset:0}
+.ov{position:absolute;inset:auto 0 0;padding:120px 36px 34px;background:linear-gradient(transparent,rgba(23,20,26,.9))}
+.feat .kick{color:var(--gold)}
+.feat h1{font-size:clamp(1.9rem,4vw,3.2rem);margin:6px 0 10px}
+.side{display:grid;gap:20px;align-content:start}
+.side a{display:flex;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--gold)}
+.side .im{flex:0 0 120px;height:100px;border-radius:4px}
+.side h3{font-size:1.15rem;margin-top:4px}
+.blk{padding:72px 24px}
+.blk>*{max-width:1240px;margin-inline:auto}
+.alt{background:var(--blush)}
+.dk{background:var(--ink);color:#fff}
+.dk .kick,.dk .hd>a{color:var(--gold)}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.hd h2{font-size:clamp(2rem,4vw,3rem)}
+.hd p{color:var(--mut)}.dk .hd p{color:#cfc8d6}
+.hd>a{color:var(--bord);font-weight:600;border-bottom:2px solid var(--gold)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 28px}
+.card{position:relative}
+.card .im{aspect-ratio:4/3;border-radius:4px;margin-bottom:14px}
+.card h3{font-size:1.45rem;margin:4px 0 8px}
+.card p:not(.kick){color:var(--mut);font-size:.98rem}.dk .card p:not(.kick){color:#cfc8d6}
+.meta{font-size:.85rem;color:var(--mut)}
+.card:hover h3{color:var(--bord)}.dk .card:hover h3{color:var(--gold)}
+.bm.c{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--bord);font-size:1.15rem}
+.btn{border:1px solid var(--bord);background:none;color:var(--bord);padding:6px 16px;border-radius:99px;font-weight:500}
+.btn:hover{background:var(--bord);color:#fff}
+.fact{border:1px solid var(--gold);padding:28px 32px;margin-bottom:34px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fact p{font-size:1.5rem;font-style:italic;max-width:46ch}
+.fact button{background:var(--gold);color:var(--ink);border:0;border-radius:99px;padding:10px 22px;font-weight:600}
+.ban{background:var(--bord);color:#fff;padding:70px 24px;text-align:center}
+.ban h1{font-size:clamp(2.6rem,7vw,5rem)}
+.ban h1::after{content:'★ ★ ★';display:block;font:1rem Jost;color:var(--gold);letter-spacing:.5em;margin-top:14px}
+.ban .kick{color:var(--gold)}.ban p:last-child{max-width:52ch;margin:14px auto 0;color:#f1dfe3}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.chips button{border:1px solid var(--bord);background:none;color:var(--bord);padding:7px 18px;border-radius:99px;font-weight:500}
+.chips .on,.chips button:hover{background:var(--bord);color:#fff}
+.art{max-width:860px;margin:0 auto;padding:44px 24px 70px}
+.art h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:8px 0}
+.deck{font-style:italic;font-size:1.35rem;color:var(--mut);margin:14px 0 22px}
+.by{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;color:var(--mut);font-size:.95rem;padding:14px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.art .im{aspect-ratio:16/9;margin:28px 0 6px;border-radius:4px}
+.art small{color:var(--mut)}
+.body{max-width:680px;margin:34px auto 0;font-size:1.15rem;line-height:1.9}
+.body p+p{margin-top:1.2em}
+.body p:first-child::first-letter{font:700 4.2rem/.8 'Bodoni Moda',serif;float:left;padding:6px 10px 0 0;color:var(--bord)}
+.news{background:var(--bord);color:#fff;padding:64px 24px;text-align:center}
+.news h2{font-size:2.4rem}
+.news p{max-width:52ch;margin:10px auto 24px;color:#f1dfe3}
+.news form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.news input{padding:13px 20px;border-radius:99px;border:0;min-width:min(340px,80vw);font:inherit}
+.news button{background:var(--gold);color:var(--ink);border:0;border-radius:99px;padding:13px 28px;font-weight:600}
+footer{background:#100d12;color:#cfc8d6;padding:48px 24px 28px;text-align:center}
+footer .logo{color:#fff;font-size:2.2rem}
+.fl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin:18px 0}.fl a:hover{color:var(--gold)}
+footer small{opacity:.7}
+.empty{color:var(--mut);text-align:center;padding:40px 0}
+dialog{border:0;border-radius:18px;width:min(640px,92vw);padding:22px;margin:8vh auto auto}
+dialog::backdrop{background:rgba(23,20,26,.65)}
+#q{width:100%;padding:14px 20px;font:inherit;font-size:1.1rem;border:2px solid var(--bord);border-radius:99px}
+#res a{display:flex;flex-direction:column;padding:12px 4px;border-bottom:1px solid var(--blush)}
+#res a:hover b{color:var(--bord)}#res span{font-size:.85rem;color:var(--bord)}#res p{padding:14px 4px;color:var(--mut)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g3{grid-template-columns:1fr}.top a,.top button{margin-left:12px}.ov{padding:90px 20px 24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="top"><span id="date"></span><span><button id="sb">Buscar</button><a href="#/g" id="gl">Guardados (0)</a></span></div>
+<header class="mast"><a href="#/" class="logo"><i>★</i>The Culture Club<i>★</i></a><p>Actualidad + conocimiento</p></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<section class="news">
+ <h2>Únete al club</h2>
+ <p>Recibe cada semana lo mejor de moda, realeza, historia, arte y curiosidades en tu correo.</p>
+ <form id="nf"><input id="em" type="email" required placeholder="Tu correo electrónico" aria-label="Correo electrónico"><button>Suscribirme</button></form>
+</section>
+<footer>
+ <span class="logo">The Culture Club</span>
+ <div class="fl" id="fl"></div>
+ <small>© 2026 The Culture Club. Fotografías: Wikimedia Commons.</small>
+</footer>
+<dialog id="sd"><input id="q" placeholder="Busca artículos, secciones o temas…" aria-label="Buscar"><div id="res"></div></dialog>
+
+<script>
+const S=[
+['fashion','Fashion & Lifestyle','Todo sobre el mundo de la moda, el lujo y las tendencias.','Actualidad + análisis',['Noticias de moda y diseñadores','Marcas de lujo y su historia','Tendencias internacionales','Belleza, estilo y lifestyle','Semanas de la moda']],
+['royalty','Royalty & Nobility','Un espacio dedicado a las monarquías y casas reales.','Actualidad + historia',['Noticias de familias reales','Genealogías y dinastías','Historia de las monarquías','Títulos, protocolos y tradiciones','Bodas, coronaciones y sucesiones']],
+['history','History & Heritage','El pasado explicado de una manera interesante.','Conocimiento',['Personajes históricos','Civilizaciones antiguas','Acontecimientos trascendentales','Historia de países y ciudades','Origen de costumbres y tradiciones']],
+['arts','Arts & Culture','Las expresiones que definen nuestra cultura.','Conocimiento + actualidad',['Literatura y grandes autores','Arte y arquitectura','Cine y música','Museos y exposiciones','Patrimonio cultural']],
+['society','Society & World','Comprender el mundo y sus transformaciones.','',['Fenómenos sociales','Tendencias de consumo','Cambios culturales','Sociedad y comportamiento']],
+['curiosity','The Curiosity Files','El espacio para descubrir aquello que no sabías que querías conocer.','',['Datos curiosos','Historias poco conocidas','Origen de objetos cotidianos','Misterios históricos documentados','Curiosidades científicas y culturales']]];
+// [sección, subtema, título, bajada, página de Wikipedia para la foto, texto (párrafos separados por |)]
+const A=[
+[0,2,"Quiet luxury: el lujo que ya no necesita logotipo","Siluetas limpias, telas nobles y cero ostentación: la elegancia discreta domina las pasarelas.","Haute_couture","Las últimas colecciones apuestan por cortes impecables, paleta neutra y materiales como cachemira, lana fría y seda. El mensaje es claro: el valor está en la confección, no en la etiqueta.|Detrás hay un cambio de mentalidad: menos compras impulsivas y más piezas pensadas para durar años, de la mano de un consumidor que investiga el origen de cada prenda."],
+[0,1,"Coco Chanel: de sombrerera a revolucionaria del vestuario","Cómo una modista francesa liberó a la mujer del corsé y redefinió la elegancia.","Coco_Chanel","Gabrielle Chanel abrió su primera tienda de sombreros en París en 1910. Pronto llevó su estética sencilla a la ropa, con el jersey, las líneas rectas y los trajes de tweed que serían icónicos.|Su idea era radical para la época: la comodidad también podía ser lujo. Más de un siglo después, esa filosofía sigue marcando el guardarropa femenino."],
+[0,4,"Las cuatro grandes semanas de la moda, explicadas","Nueva York, Londres, Milán y París marcan el calendario global del estilo.","Paris_Fashion_Week","Dos veces al año, diseñadores y casas de moda presentan sus colecciones en cuatro ciudades conocidas como las Big Four: Nueva York, Londres, Milán y París.|Cada una tiene su carácter: Nueva York apuesta por lo comercial, Londres por la experimentación, Milán por el lujo artesanal y París por la alta costura."],
+[1,4,"Coronaciones: mil años de ritual en la Abadía de Westminster","Desde 1066, casi todos los monarcas ingleses y británicos han sido coronados en el mismo templo.","Westminster_Abbey","Guillermo el Conquistador fue coronado en Westminster el día de Navidad de 1066, y desde entonces el templo ha sido escenario de la gran mayoría de las coronaciones.|El rito combina unción, juramento y entrega de las insignias reales, como el orbe y el cetro. Ha cambiado con los siglos, pero conserva elementos que vienen de la Edad Media."],
+[1,1,"La Casa de Borbón: cómo una dinastía francesa llegó a reinar en España","Una historia de herencias, guerras, exilios y restauraciones.","Royal_Palace_of_Madrid","Felipe V, nieto de Luis XIV de Francia, llegó al trono español en 1700 y fundó la rama española de los Borbones, que reina hasta hoy con algunas interrupciones.|Su historia incluye exilios, repúblicas y restauraciones, y sirve para entender cómo se transmiten los títulos y por qué las genealogías siguen siendo clave en las casas reales."],
+[1,3,"¿Alteza, Majestad o Excelencia? Guía de tratamientos reales","Cada título tiene su lugar en el protocolo, y saber usarlos evita más de un desliz.","Buckingham_Palace","A los monarcas se les trata de Majestad; a príncipes y princesas, de Alteza Real o Alteza, según su rango. Duques y otros nobles reciben tratamientos distintos según cada país.|El protocolo no es solo etiqueta: ordena quién se sienta dónde, quién habla primero y cómo se recibe a los invitados de Estado."],
+[2,0,"Cleopatra: la reina que aprendió el idioma de su pueblo","Más política que leyenda: la última gobernante activa del Egipto ptolemaico.","Cleopatra","Cleopatra VII gobernó Egipto en tiempos de Roma. Según Plutarco, fue la primera de su dinastía en aprender egipcio, además de dominar otros idiomas.|Se alió con Julio César y luego con Marco Antonio para proteger la independencia de su reino. Tras la derrota en Accio, Egipto pasó a ser provincia romana en el año 30 a. C."],
+[2,3,"Tenochtitlan: la ciudad que flotaba sobre un lago","Capital mexica, maravilla de ingeniería y asombro de los conquistadores.","Tenochtitlan","Según la tradición, los mexicas fundaron Tenochtitlan en 1325 sobre un islote del lago de Texcoco, y la conectaron con tierra firme mediante calzadas, canales y chinampas.|Cuando llegaron los españoles, en 1519, era una de las ciudades más grandes del mundo. Hoy, bajo el Centro Histórico de la Ciudad de México, aún aparecen restos de su Templo Mayor."],
+[2,2,"Pompeya: el día en que el Vesubio detuvo el tiempo","Una ciudad romana quedó sepultada bajo la ceniza y conservada para siempre.","Pompeii","En el año 79 d. C., la erupción del Vesubio cubrió Pompeya y Herculano de ceniza y material volcánico. Muchos habitantes lograron huir, pero otros no tuvieron tiempo.|Esa capa preservó casas, mosaicos y objetos cotidianos, y hoy permite estudiar con enorme detalle cómo se vivía en una ciudad del Imperio romano."],
+[3,0,"Cien años de soledad: la novela que puso a Macondo en el mapa","Siete generaciones de los Buendía y el nacimiento del realismo mágico.","Gabriel_García_Márquez","Publicada en 1967 en Buenos Aires, la novela de Gabriel García Márquez narra la historia de la familia Buendía en el pueblo imaginario de Macondo.|Se convirtió en emblema del realismo mágico y fue clave para que su autor recibiera el Premio Nobel de Literatura en 1982."],
+[3,1,"Sagrada Familia: la obra de Gaudí que lleva más de un siglo en construcción","Una basílica entre la naturaleza y la fe que todavía sigue creciendo.","Sagrada_Família","Las obras comenzaron en 1882 y Antoni Gaudí asumió la dirección al año siguiente. Dedicó su vida al proyecto y murió en 1926, con solo una pequeña parte terminada.|Su diseño se inspira en la naturaleza: columnas que parecen árboles y fachadas llenas de simbolismo. La construcción continúa y atrae a millones de visitantes."],
+[3,3,"El Louvre: del castillo medieval al museo más visitado","Ocho siglos de historia entre fosos, palacios y una pirámide de cristal.","Louvre","Antes de ser museo, el Louvre fue una fortaleza del siglo XII y luego residencia real. Abrió al público en 1793, tras la Revolución Francesa.|Hoy reúne cientos de miles de obras y es uno de los museos con más visitantes del mundo. Su pirámide de cristal, inaugurada en 1989, ya es parte de su identidad."],
+[4,0,"Shibuya: el cruce que explica las ciudades del siglo XXI","Cientos de personas cruzan a la vez sin chocar: orden espontáneo en plena metrópoli.","Shibuya_Crossing","Cada vez que cambia el semáforo, cientos de personas cruzan en todas direcciones. El cruce de Shibuya, en Tokio, se volvió símbolo de la vida urbana y de cómo se organiza una multitud.|Urbanistas y sociólogos lo estudian como ejemplo de orden espontáneo, y también es atracción turística: una paradoja muy actual en la que la gente va a mirar a la gente."],
+[4,1,"Segunda mano: el auge de la ropa con historia","Precio, estilo y conciencia ambiental explican por qué crece el mercado de reventa.","Thrift_store","Las tiendas vintage y las plataformas de reventa crecen porque combinan ahorro, estilo y sostenibilidad. Para muchos jóvenes, una prenda con historia es una declaración de identidad.|Las marcas ya lo notaron: varias lanzan programas de recompra y reparación. El consumo se mueve poco a poco de lo desechable a lo duradero."],
+[4,2,"Festivales de música: la nueva forma de reunirse","Ciudades temporales donde conviven música, arte, moda y comunidad.","Glastonbury_Festival","Los festivales pasaron de ser eventos de nicho a verdaderas ciudades temporales con arte, gastronomía y moda. Asistir es hoy una experiencia tanto cultural como social.|Glastonbury, en Inglaterra, nació en 1970 y sigue siendo referencia mundial. Su modelo inspiró a decenas de festivales que mezclan música, comunidad y sostenibilidad."],
+[5,2,"El tenedor: de escándalo en la mesa a cubierto indispensable","Durante siglos, comer con las manos fue lo normal, incluso en las cortes.","Fork","En Europa occidental el tenedor tardó siglos en aceptarse. Se difundió desde Italia entre los siglos XVI y XVII, y al principio muchos lo veían como un capricho innecesario.|Hoy nos parece imprescindible, pero su historia recuerda que las costumbres más cotidianas también tuvieron un origen discutido."],
+[5,0,"La Gran Pirámide fue el edificio más alto del mundo durante casi 4 mil años","Una tumba del 2560 a. C. que nadie superó en altura hasta la Edad Media.","Great_Pyramid_of_Giza","Construida hacia el 2560 a. C. como tumba del faraón Keops, medía unos 146 metros en origen. Ningún edificio la superó en altura hasta el siglo XIV.|Su precisión sigue sorprendiendo: los lados de su base están casi perfectamente alineados con los puntos cardinales."],
+[5,4,"Por qué los lápices son amarillos","Una historia de grafito chino, realeza y marketing del siglo XIX.","Pencil","Según la versión más repetida, a fines del siglo XIX el mejor grafito venía de China, donde el amarillo se asociaba con la realeza. Un fabricante austriaco pintó así sus lápices en 1889 para destacar su calidad.|Desde entonces el amarillo se volvió el color estándar en muchos mercados, sobre todo en Estados Unidos."]];
+const F=["La Torre Eiffel puede crecer unos 15 cm en verano por la dilatación del metal.","Cleopatra vivió más cerca de la llegada a la Luna que de la construcción de la Gran Pirámide.","La palabra ostracismo viene de las conchas (óstraka) con las que los atenienses votaban un destierro.","«Mona Lisa» significa «señora Lisa»: Monna es una forma abreviada de Madonna.","En Oxford ya se enseñaba hacia 1096, mucho antes de que existiera Tenochtitlan."];
+const AU=['Valeria Ortiz','Mariana Beltrán','Diego Salas','Sofía Ramírez','Andrés Vidal','Lucía Montes'];
+const $=s=>document.querySelector(s),app=$('#app'),ids=k=>A.map((_,i)=>i).filter(i=>A[i][0]==k);
+const fd=i=>new Date(Date.now()-864e5*(1+(i*1.7|0))).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'});
+let sv=[],flt=-1,last='';try{sv=JSON.parse(localStorage.tcc||'[]')}catch(e){}
+const upd=()=>$('#gl').textContent='Guardados ('+sv.length+')';
+const save=i=>{sv=sv.includes(i)?sv.filter(x=>x!=i):[...sv,i];try{localStorage.tcc=JSON.stringify(sv)}catch(e){}upd()};
+
+// Fotos reales: se buscan en Wikipedia/Wikimedia Commons según el tema de cada artículo
+const IC={};
+async function pic(el,w,big){try{const u=await(IC[w]=IC[w]||fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(w)).then(r=>r.json()).then(j=>j.thumbnail&&j.thumbnail.source));
+if(!u)return;const b=u.replace(/\/\d+px-/,'/'+(big?1280:960)+'px-'),i=new Image();
+i.onload=()=>el.style.backgroundImage='url("'+b+'")';i.onerror=()=>el.style.backgroundImage='url("'+u+'")';i.src=b}catch(e){}}
+
+const card=i=>{const[a,,t,d,w]=A[i];return `<div class="card"><a href="#/a/${i}"><div class="im" data-w="${w}"></div><p class="kick">${S[a][1]}</p><h3>${t}</h3><p>${d}</p><span class="meta">${fd(i)}</span></a><button class="bm c" data-i="${i}" aria-label="Guardar artículo">${sv.includes(i)?'♥':'♡'}</button></div>`};
+
+const home=()=>`<section class="hero"><a class="feat" href="#/a/3"><div class="im" data-w="${A[3][4]}" data-big></div><div class="ov"><p class="kick">${S[1][1]}</p><h1>${A[3][2]}</h1><p>${A[3][3]}</p></div></a><div class="side">${[1,10,14].map(i=>`<a href="#/a/${i}"><div class="im" data-w="${A[i][4]}"></div><div><p class="kick">${S[A[i][0]][1]}</p><h3>${A[i][2]}</h3></div></a>`).join('')}</div></section>`
++S.map((s,k)=>`<section class="blk ${k==5?'dk':k%2?'alt':''}"><div class="hd"><div><h2>${s[1]}</h2><p>${s[2]}</p></div><a href="#/s/${s[0]}">Ver sección completa</a></div>${k==5?'<div class="fact"><p id="ft"></p><button id="fb">Otro dato curioso</button></div>':''}<div class="g3">${ids(k).map(card).join('')}</div></section>`).join('');
+
+const secp=k=>{const s=S[k],all=ids(k),subs=[...new Set(all.map(i=>A[i][1]))].sort();
+return `<section class="ban">${s[3]?`<p class="kick">${s[3]}</p>`:''}<h1>${s[1]}</h1><p>${s[2]}</p></section><section class="blk"><div class="chips"><button data-f="-1" class="${flt<0?'on':''}">Todos</button>${subs.map(j=>`<button data-f="${j}" class="${flt==j?'on':''}">${s[4][j]}</button>`).join('')}</div><div class="g3">${all.filter(i=>flt<0||A[i][1]==flt).map(card).join('')}</div></section>`};
+
+const art=i=>{const[a,b,t,d,w,x]=A[i],s=S[a],r=ids(a).filter(j=>j!=i).concat((i+7)%18);
+return `<article class="art"><p class="kick"><a href="#/s/${s[0]}">${s[1]}</a> / ${s[4][b]}</p><h1>${t}</h1><p class="deck">${d}</p><div class="by"><span>Por <b>${AU[a]}</b></span><span>${fd(i)}</span><span>${3+i*7%5} min de lectura</span><button class="bm btn" data-t="1" data-i="${i}">${sv.includes(i)?'♥ Guardado':'♡ Guardar'}</button><button class="btn" id="cp">Copiar enlace</button></div><div class="im" data-w="${w}" data-big></div><small>Imagen: Wikimedia Commons</small><div class="body">${x.split('|').map(p=>`<p>${p}</p>`).join('')}</div></article><section class="blk alt"><div class="hd"><h2>Sigue leyendo</h2></div><div class="g3">${r.map(card).join('')}</div></section>`};
+
+const savedp=()=>`<section class="ban"><h1>Guardados</h1><p>Tus lecturas para después.</p></section><section class="blk">${sv.length?`<div class="g3">${sv.map(card).join('')}</div>`:'<p class="empty">Aún no guardas artículos. Toca el corazón en cualquier historia para encontrarla aquí.</p>'}</section>`;
+
+const route=()=>{const hs=location.hash||'#/',[,r,p]=hs.split('/'),fresh=hs!=last;last=hs;if(fresh)flt=-1;
+let h,t='Revista digital cultural',on=hs;
+if(r=='a'&&A[p]){h=art(+p);t=A[p][2];on='#/s/'+S[A[p][0]][0]}
+else if(r=='s'&&S.some(s=>s[0]==p)){const k=S.findIndex(s=>s[0]==p);h=secp(k);t=S[k][1]}
+else if(r=='g'){h=savedp();t='Guardados'}
+else{h=home();on='#/'}
+app.innerHTML=h;document.title=t+' | The Culture Club';
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==on));
+if(fresh)scrollTo(0,0);
+document.querySelectorAll('.im[data-w]').forEach(el=>pic(el,el.dataset.w,el.hasAttribute('data-big')));
+const f=$('#ft');if(f){const n=()=>f.textContent=F[Math.random()*F.length|0];n();$('#fb').onclick=n}};
+
+$('#nav').innerHTML='<a href="#/">Inicio</a>'+S.map(s=>`<a href="#/s/${s[0]}">${s[1]}</a>`).join('');
+$('#fl').innerHTML=S.map(s=>`<a href="#/s/${s[0]}">${s[1]}</a>`).join('');
+$('#date').textContent=new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+upd();addEventListener('hashchange',route);route();
+
+document.onclick=e=>{const b=e.target.closest('.bm'),c=e.target.closest('[data-f]'),s=e.target.closest('#cp');
+if(b){const i=+b.dataset.i;save(i);const on=sv.includes(i);b.textContent=b.dataset.t?(on?'♥ Guardado':'♡ Guardar'):(on?'♥':'♡');if(location.hash=='#/g')route()}
+if(c){flt=+c.dataset.f;route()}
+if(s)navigator.clipboard.writeText(location.href).then(()=>s.textContent='¡Enlace copiado!').catch(()=>prompt('Copia el enlace:',location.href))};
+
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+$('#sb').onclick=()=>{$('#sd').showModal();$('#q').focus()};
+$('#q').oninput=e=>{const q=norm(e.target.value.trim());
+$('#res').innerHTML=q?A.map((_,i)=>i).filter(i=>norm(A[i].slice(2).join(' ')+S[A[i][0]][1]+S[A[i][0]][4][A[i][1]]).includes(q)).map(i=>`<a href="#/a/${i}"><b>${A[i][2]}</b><span>${S[A[i][0]][1]}</span></a>`).join('')||'<p>No encontramos resultados. Prueba con otra palabra.</p>':''};
+$('#res').onclick=()=>$('#sd').close();
+$('#sd').onclick=e=>{if(e.target==e.currentTarget)$('#sd').close()};
+
+$('#nf').onsubmit=e=>{e.preventDefault();const m=$('#em').value;try{localStorage.tccmail=m}catch(x){}
+$('#nf').innerHTML='<p id="ok"></p>';$('#ok').textContent='¡Bienvenido al club! Enviaremos nuestro boletín a '+m+'.'};
+
+onscroll=()=>{const h=document.documentElement;$('#bar').style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+'%'};
+</script>
+</body>
+</html>
